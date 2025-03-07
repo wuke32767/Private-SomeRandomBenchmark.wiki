@@ -1,8 +1,8 @@
 All methods are ilhooked.
 
-ILHook of Standard / StandardO do nothing.
+Standard*: ILHook do nothing.
 
-ILHook of EmitIntReference / EmitObjReference replace the return value with a EmitReference.
+Emit*Reference: ILHook replace the return value with a EmitReference.
 
 ```
 
