@@ -1,5 +1,7 @@
 All methods are ilhooked.
 
+O: returns int[].
+
 Standard*: ILHook do nothing.
 
 Emit*Reference: ILHook replace the return value with a EmitReference.
