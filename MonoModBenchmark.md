@@ -5,7 +5,7 @@ the rests are marked as NoInlining.
 
 Hook0 is hooked by a hook that don't call orig.
 
-ILHook is ILHooked.
+ILHook is ilhooked.
 
 Hooked is hooked previously. It's not hooked when benchmarking.
 
