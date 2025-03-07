@@ -5,11 +5,9 @@ the rests are marked as NoInlining.
 
 Hook0 is hooked by a hook that ~~don't call orig.~~
 
-*CORRECTION: it doesn't even accept orig. MonoMod has optimization for this case.*
+*CORRECTION: it doesn't even accept orig. ~~MonoMod has optimization for this case.~~*
 
 *CORRECTION: the said optimization does not exist. and, even if it exists, as the hook method is not static, it would failed.*
-
-*but it still doesn't accept orig.*
 
 ILHook is ilhooked.
 
