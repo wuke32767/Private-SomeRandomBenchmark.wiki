@@ -28,34 +28,6 @@ AMD EPYC 7763, 1 CPU, 2 logical cores and 1 physical core
 | Hooked     |  1.5553 ns | 0.0053 ns | 0.0044 ns |
 
 
-Mean = 1.555 ns, StdErr = 0.001 ns (0.08%), N = 13, StdDev = 0.004 ns
-
-Min = 1.546 ns, Q1 = 1.554 ns, Median = 1.556 ns, Q3 = 1.557 ns, Max = 1.562 ns
-
-IQR = 0.003 ns, LowerFence = 1.550 ns, UpperFence = 1.562 ns
-
-ConfidenceInterval = [1.550 ns; 1.561 ns] (CI 99.9%), Margin = 0.005 ns (0.34% of Mean)
-
-Skewness = -0.3, Kurtosis = 2.69, MValue = 2
-
-
-
-// ** Remained 0 (0.0 %) benchmark(s) to run. Estimated finish 2025-03-07 1:25 (0h 0m from now) **
-
-// ***** BenchmarkRunner: Finish  *****
-
-
-
-// * Export *
-
-  BenchmarkDotNet.Artifacts/results/SomeRandomBenchmark.MonoModBenchmark-report.csv
-
-  BenchmarkDotNet.Artifacts/results/SomeRandomBenchmark.MonoModBenchmark-report-github.md
-
-  BenchmarkDotNet.Artifacts/results/SomeRandomBenchmark.MonoModBenchmark-report.html
-
-
-
 // * Detailed results *
 
 MonoModBenchmark.Inlining: DefaultJob
@@ -234,16 +206,3 @@ Outliers
 
   1 ns   : 1 Nanosecond (0.000000001 sec)
 
-
-
-// ***** BenchmarkRunner: End *****
-
-Run time: 00:02:23 (143.07 sec), executed benchmarks: 5
-
-
-
-Global total time: 00:02:31 (151.45 sec), executed benchmarks: 5
-
-// * Artifacts cleanup *
-
-Artifacts cleanup is finished
