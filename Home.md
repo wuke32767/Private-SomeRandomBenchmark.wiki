@@ -1,1 +1,1 @@
-Welcome to the Private-SomeRandomBenchmark wiki!
+this wiki is not automated.
