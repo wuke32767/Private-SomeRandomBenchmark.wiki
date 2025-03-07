@@ -2,9 +2,9 @@ All of these methods have 7 int parameters, and are marked as NoInlining.
 
 Hook1 is hooked by one hook.
 
-Hook1d is Hook1 but additionally delegate-hooked.
+Hook1d is a delegate that do nothing but call Hook1.
 
-Hook11 is the same as Hook1 but additionally ILHooked.
+Hook11 is hooked by one hook and one ilhook.
 
 Hook2 is hooked by two hooks.
 
