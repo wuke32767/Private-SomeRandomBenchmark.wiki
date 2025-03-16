@@ -1,6 +1,6 @@
 All methods are ilhooked.
 
-O: returns int[].
+Standard and EmitIntReference returns int, StandardO and EmitObjReference returns int[].
 
 Standard*: ILHook do nothing.
 
