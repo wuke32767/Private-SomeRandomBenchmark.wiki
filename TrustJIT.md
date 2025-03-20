@@ -4,7 +4,7 @@
 >
 > Why are you so nervous?
 
-sometimes the first benchmark may be faster or slower, i added two empty benchmark.
+sometimes the first benchmark is slower, so i added two empty benchmark.
 
 All methods have 7 parameters and is static.
  
