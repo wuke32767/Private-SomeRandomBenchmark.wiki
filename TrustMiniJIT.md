@@ -14,15 +14,15 @@ AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
 ```
 | Method             | Mean       | Error     | StdDev    | Median     |
 |------------------- |-----------:|----------:|----------:|-----------:|
-| Padding            |  0.2242 ns | 0.0108 ns | 0.0095 ns |  0.2219 ns |
-| Padding2           |  0.0021 ns | 0.0037 ns | 0.0033 ns |  0.0003 ns |
-| Instanced          | 31.5074 ns | 0.0220 ns | 0.0195 ns | 31.5036 ns |
-| Static             | 31.5641 ns | 0.0484 ns | 0.0453 ns | 31.5592 ns |
-| Aggressive         | 31.8630 ns | 0.0273 ns | 0.0213 ns | 31.8631 ns |
-| Simulate           |  0.6254 ns | 0.0046 ns | 0.0043 ns |  0.6247 ns |
-| SimulateAggressive |  0.6250 ns | 0.0042 ns | 0.0040 ns |  0.6241 ns |
-| SimulateStatic     |  0.3129 ns | 0.0034 ns | 0.0032 ns |  0.3120 ns |
-| SimulateNo         |  1.8663 ns | 0.0033 ns | 0.0031 ns |  1.8649 ns |
+| Padding            |  0.0024 ns | 0.0025 ns | 0.0023 ns |  0.0025 ns |
+| Padding2           |  0.0009 ns | 0.0037 ns | 0.0029 ns |  0.0000 ns |
+| Instanced          | 32.0148 ns | 0.0280 ns | 0.0262 ns | 32.0108 ns |
+| Static             | 31.9663 ns | 0.0466 ns | 0.0436 ns | 31.9544 ns |
+| Aggressive         | 31.8556 ns | 0.0271 ns | 0.0254 ns | 31.8541 ns |
+| Simulate           |  0.6290 ns | 0.0088 ns | 0.0083 ns |  0.6225 ns |
+| SimulateAggressive |  0.6266 ns | 0.0060 ns | 0.0056 ns |  0.6236 ns |
+| SimulateStatic     |  0.3141 ns | 0.0055 ns | 0.0052 ns |  0.3112 ns |
+| SimulateNo         |  1.8713 ns | 0.0065 ns | 0.0061 ns |  1.8711 ns |
 
 
 // * Detailed results *
@@ -31,25 +31,23 @@ TrustMiniJIT.Padding: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 0.224 ns, StdErr = 0.003 ns (1.14%), N = 14, StdDev = 0.010 ns
+Mean = 0.002 ns, StdErr = 0.001 ns (24.51%), N = 15, StdDev = 0.002 ns
 
-Min = 0.213 ns, Q1 = 0.216 ns, Median = 0.222 ns, Q3 = 0.231 ns, Max = 0.244 ns
+Min = 0.000 ns, Q1 = 0.000 ns, Median = 0.002 ns, Q3 = 0.005 ns, Max = 0.006 ns
 
-IQR = 0.014 ns, LowerFence = 0.195 ns, UpperFence = 0.252 ns
+IQR = 0.005 ns, LowerFence = -0.007 ns, UpperFence = 0.011 ns
 
-ConfidenceInterval = [0.213 ns; 0.235 ns] (CI 99.9%), Margin = 0.011 ns (4.80% of Mean)
+ConfidenceInterval = [-0.000 ns; 0.005 ns] (CI 99.9%), Margin = 0.002 ns (101.47% of Mean)
 
-Skewness = 0.55, Kurtosis = 1.86, MValue = 2.57
+Skewness = 0.05, Kurtosis = 1.05, MValue = 3.71
 
 -------------------- Histogram --------------------
 
-[0.211 ns ; 0.222 ns) | @@@@@@@
+[-0.000 ns ; 0.002 ns) | @@@@@@@
 
-[0.222 ns ; 0.228 ns) | @@
+[ 0.002 ns ; 0.004 ns) | @
 
-[0.228 ns ; 0.238 ns) | @@@@
-
-[0.238 ns ; 0.249 ns) | @
+[ 0.004 ns ; 0.006 ns) | @@@@@@@
 
 ---------------------------------------------------
 
@@ -59,21 +57,23 @@ TrustMiniJIT.Padding2: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 0.002 ns, StdErr = 0.001 ns (42.24%), N = 14, StdDev = 0.003 ns
+Mean = 0.001 ns, StdErr = 0.001 ns (91.87%), N = 12, StdDev = 0.003 ns
 
-Min = 0.000 ns, Q1 = 0.000 ns, Median = 0.000 ns, Q3 = 0.003 ns, Max = 0.011 ns
+Min = 0.000 ns, Q1 = 0.000 ns, Median = 0.000 ns, Q3 = 0.000 ns, Max = 0.010 ns
 
-IQR = 0.003 ns, LowerFence = -0.004 ns, UpperFence = 0.007 ns
+IQR = 0.000 ns, LowerFence = 0.000 ns, UpperFence = 0.000 ns
 
-ConfidenceInterval = [-0.002 ns; 0.006 ns] (CI 99.9%), Margin = 0.004 ns (178.27% of Mean)
+ConfidenceInterval = [-0.003 ns; 0.005 ns] (CI 99.9%), Margin = 0.004 ns (407.62% of Mean)
 
-Skewness = 1.41, Kurtosis = 3.81, MValue = 2.67
+Skewness = 2.61, Kurtosis = 8.36, MValue = 2
 
 -------------------- Histogram --------------------
 
-[-0.001 ns ; 0.003 ns) | @@@@@@@@@@@
+[-0.001 ns ; 0.002 ns) | @@@@@@@@@@@
 
-[ 0.003 ns ; 0.008 ns) | @@
+[ 0.002 ns ; 0.006 ns) | 
+
+[ 0.006 ns ; 0.008 ns) | 
 
 [ 0.008 ns ; 0.012 ns) | @
 
@@ -85,19 +85,19 @@ TrustMiniJIT.Instanced: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 31.507 ns, StdErr = 0.005 ns (0.02%), N = 14, StdDev = 0.019 ns
+Mean = 32.015 ns, StdErr = 0.007 ns (0.02%), N = 15, StdDev = 0.026 ns
 
-Min = 31.484 ns, Q1 = 31.491 ns, Median = 31.504 ns, Q3 = 31.520 ns, Max = 31.549 ns
+Min = 31.987 ns, Q1 = 31.993 ns, Median = 32.011 ns, Q3 = 32.034 ns, Max = 32.061 ns
 
-IQR = 0.030 ns, LowerFence = 31.446 ns, UpperFence = 31.565 ns
+IQR = 0.042 ns, LowerFence = 31.930 ns, UpperFence = 32.097 ns
 
-ConfidenceInterval = [31.485 ns; 31.529 ns] (CI 99.9%), Margin = 0.022 ns (0.07% of Mean)
+ConfidenceInterval = [31.987 ns; 32.043 ns] (CI 99.9%), Margin = 0.028 ns (0.09% of Mean)
 
-Skewness = 0.59, Kurtosis = 2.09, MValue = 2
+Skewness = 0.54, Kurtosis = 1.63, MValue = 2
 
 -------------------- Histogram --------------------
 
-[31.473 ns ; 31.559 ns) | @@@@@@@@@@@@@@
+[31.973 ns ; 32.075 ns) | @@@@@@@@@@@@@@@
 
 ---------------------------------------------------
 
@@ -107,19 +107,19 @@ TrustMiniJIT.Static: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 31.564 ns, StdErr = 0.012 ns (0.04%), N = 15, StdDev = 0.045 ns
+Mean = 31.966 ns, StdErr = 0.011 ns (0.04%), N = 15, StdDev = 0.044 ns
 
-Min = 31.471 ns, Q1 = 31.538 ns, Median = 31.559 ns, Q3 = 31.596 ns, Max = 31.648 ns
+Min = 31.905 ns, Q1 = 31.931 ns, Median = 31.954 ns, Q3 = 31.999 ns, Max = 32.041 ns
 
-IQR = 0.058 ns, LowerFence = 31.451 ns, UpperFence = 31.683 ns
+IQR = 0.068 ns, LowerFence = 31.829 ns, UpperFence = 32.101 ns
 
-ConfidenceInterval = [31.516 ns; 31.613 ns] (CI 99.9%), Margin = 0.048 ns (0.15% of Mean)
+ConfidenceInterval = [31.920 ns; 32.013 ns] (CI 99.9%), Margin = 0.047 ns (0.15% of Mean)
 
-Skewness = -0.15, Kurtosis = 2.36, MValue = 2
+Skewness = 0.16, Kurtosis = 1.54, MValue = 2
 
 -------------------- Histogram --------------------
 
-[31.447 ns ; 31.672 ns) | @@@@@@@@@@@@@@@
+[31.882 ns ; 32.064 ns) | @@@@@@@@@@@@@@@
 
 ---------------------------------------------------
 
@@ -129,19 +129,19 @@ TrustMiniJIT.Aggressive: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 31.863 ns, StdErr = 0.006 ns (0.02%), N = 12, StdDev = 0.021 ns
+Mean = 31.856 ns, StdErr = 0.007 ns (0.02%), N = 15, StdDev = 0.025 ns
 
-Min = 31.832 ns, Q1 = 31.850 ns, Median = 31.863 ns, Q3 = 31.879 ns, Max = 31.893 ns
+Min = 31.819 ns, Q1 = 31.835 ns, Median = 31.854 ns, Q3 = 31.874 ns, Max = 31.898 ns
 
-IQR = 0.029 ns, LowerFence = 31.806 ns, UpperFence = 31.922 ns
+IQR = 0.039 ns, LowerFence = 31.777 ns, UpperFence = 31.932 ns
 
-ConfidenceInterval = [31.836 ns; 31.890 ns] (CI 99.9%), Margin = 0.027 ns (0.09% of Mean)
+ConfidenceInterval = [31.828 ns; 31.883 ns] (CI 99.9%), Margin = 0.027 ns (0.09% of Mean)
 
-Skewness = -0.12, Kurtosis = 1.46, MValue = 2
+Skewness = 0.02, Kurtosis = 1.64, MValue = 2
 
 -------------------- Histogram --------------------
 
-[31.820 ns ; 31.905 ns) | @@@@@@@@@@@@
+[31.805 ns ; 31.912 ns) | @@@@@@@@@@@@@@@
 
 ---------------------------------------------------
 
@@ -151,19 +151,21 @@ TrustMiniJIT.Simulate: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 0.625 ns, StdErr = 0.001 ns (0.18%), N = 15, StdDev = 0.004 ns
+Mean = 0.629 ns, StdErr = 0.002 ns (0.34%), N = 15, StdDev = 0.008 ns
 
-Min = 0.620 ns, Q1 = 0.621 ns, Median = 0.625 ns, Q3 = 0.629 ns, Max = 0.632 ns
+Min = 0.620 ns, Q1 = 0.622 ns, Median = 0.623 ns, Q3 = 0.635 ns, Max = 0.644 ns
 
-IQR = 0.008 ns, LowerFence = 0.609 ns, UpperFence = 0.641 ns
+IQR = 0.013 ns, LowerFence = 0.602 ns, UpperFence = 0.655 ns
 
-ConfidenceInterval = [0.621 ns; 0.630 ns] (CI 99.9%), Margin = 0.005 ns (0.74% of Mean)
+ConfidenceInterval = [0.620 ns; 0.638 ns] (CI 99.9%), Margin = 0.009 ns (1.40% of Mean)
 
-Skewness = 0.09, Kurtosis = 1.12, MValue = 2
+Skewness = 0.34, Kurtosis = 1.32, MValue = 2
 
 -------------------- Histogram --------------------
 
-[0.618 ns ; 0.634 ns) | @@@@@@@@@@@@@@@
+[0.616 ns ; 0.630 ns) | @@@@@@@@
+
+[0.630 ns ; 0.648 ns) | @@@@@@@
 
 ---------------------------------------------------
 
@@ -173,19 +175,19 @@ TrustMiniJIT.SimulateAggressive: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 0.625 ns, StdErr = 0.001 ns (0.16%), N = 15, StdDev = 0.004 ns
+Mean = 0.627 ns, StdErr = 0.001 ns (0.23%), N = 15, StdDev = 0.006 ns
 
-Min = 0.620 ns, Q1 = 0.621 ns, Median = 0.624 ns, Q3 = 0.629 ns, Max = 0.631 ns
+Min = 0.621 ns, Q1 = 0.623 ns, Median = 0.624 ns, Q3 = 0.631 ns, Max = 0.636 ns
 
-IQR = 0.008 ns, LowerFence = 0.610 ns, UpperFence = 0.641 ns
+IQR = 0.008 ns, LowerFence = 0.610 ns, UpperFence = 0.644 ns
 
-ConfidenceInterval = [0.621 ns; 0.629 ns] (CI 99.9%), Margin = 0.004 ns (0.68% of Mean)
+ConfidenceInterval = [0.621 ns; 0.633 ns] (CI 99.9%), Margin = 0.006 ns (0.95% of Mean)
 
-Skewness = 0.18, Kurtosis = 1.17, MValue = 2
+Skewness = 0.73, Kurtosis = 1.69, MValue = 2
 
 -------------------- Histogram --------------------
 
-[0.618 ns ; 0.633 ns) | @@@@@@@@@@@@@@@
+[0.618 ns ; 0.639 ns) | @@@@@@@@@@@@@@@
 
 ---------------------------------------------------
 
@@ -195,19 +197,19 @@ TrustMiniJIT.SimulateStatic: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 0.313 ns, StdErr = 0.001 ns (0.27%), N = 15, StdDev = 0.003 ns
+Mean = 0.314 ns, StdErr = 0.001 ns (0.43%), N = 15, StdDev = 0.005 ns
 
-Min = 0.309 ns, Q1 = 0.310 ns, Median = 0.312 ns, Q3 = 0.316 ns, Max = 0.317 ns
+Min = 0.310 ns, Q1 = 0.310 ns, Median = 0.311 ns, Q3 = 0.319 ns, Max = 0.322 ns
 
-IQR = 0.006 ns, LowerFence = 0.301 ns, UpperFence = 0.325 ns
+IQR = 0.009 ns, LowerFence = 0.296 ns, UpperFence = 0.333 ns
 
-ConfidenceInterval = [0.309 ns; 0.316 ns] (CI 99.9%), Margin = 0.003 ns (1.10% of Mean)
+ConfidenceInterval = [0.309 ns; 0.320 ns] (CI 99.9%), Margin = 0.006 ns (1.76% of Mean)
 
-Skewness = 0.15, Kurtosis = 1.11, MValue = 2
+Skewness = 0.69, Kurtosis = 1.53, MValue = 2
 
 -------------------- Histogram --------------------
 
-[0.307 ns ; 0.319 ns) | @@@@@@@@@@@@@@@
+[0.308 ns ; 0.323 ns) | @@@@@@@@@@@@@@@
 
 ---------------------------------------------------
 
@@ -217,19 +219,19 @@ TrustMiniJIT.SimulateNo: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 1.866 ns, StdErr = 0.001 ns (0.04%), N = 15, StdDev = 0.003 ns
+Mean = 1.871 ns, StdErr = 0.002 ns (0.08%), N = 15, StdDev = 0.006 ns
 
-Min = 1.863 ns, Q1 = 1.864 ns, Median = 1.865 ns, Q3 = 1.869 ns, Max = 1.872 ns
+Min = 1.863 ns, Q1 = 1.865 ns, Median = 1.871 ns, Q3 = 1.876 ns, Max = 1.882 ns
 
-IQR = 0.005 ns, LowerFence = 1.856 ns, UpperFence = 1.877 ns
+IQR = 0.011 ns, LowerFence = 1.849 ns, UpperFence = 1.892 ns
 
-ConfidenceInterval = [1.863 ns; 1.870 ns] (CI 99.9%), Margin = 0.003 ns (0.18% of Mean)
+ConfidenceInterval = [1.865 ns; 1.878 ns] (CI 99.9%), Margin = 0.006 ns (0.35% of Mean)
 
-Skewness = 0.25, Kurtosis = 1.39, MValue = 2
+Skewness = 0.1, Kurtosis = 1.42, MValue = 2
 
 -------------------- Histogram --------------------
 
-[1.861 ns ; 1.873 ns) | @@@@@@@@@@@@@@@
+[1.860 ns ; 1.885 ns) | @@@@@@@@@@@@@@@
 
 ---------------------------------------------------
 
@@ -257,23 +259,23 @@ AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
 
 |------------------- |-----------:|----------:|----------:|-----------:|
 
-| Padding            |  0.2242 ns | 0.0108 ns | 0.0095 ns |  0.2219 ns |
+| Padding            |  0.0024 ns | 0.0025 ns | 0.0023 ns |  0.0025 ns |
 
-| Padding2           |  0.0021 ns | 0.0037 ns | 0.0033 ns |  0.0003 ns |
+| Padding2           |  0.0009 ns | 0.0037 ns | 0.0029 ns |  0.0000 ns |
 
-| Instanced          | 31.5074 ns | 0.0220 ns | 0.0195 ns | 31.5036 ns |
+| Instanced          | 32.0148 ns | 0.0280 ns | 0.0262 ns | 32.0108 ns |
 
-| Static             | 31.5641 ns | 0.0484 ns | 0.0453 ns | 31.5592 ns |
+| Static             | 31.9663 ns | 0.0466 ns | 0.0436 ns | 31.9544 ns |
 
-| Aggressive         | 31.8630 ns | 0.0273 ns | 0.0213 ns | 31.8631 ns |
+| Aggressive         | 31.8556 ns | 0.0271 ns | 0.0254 ns | 31.8541 ns |
 
-| Simulate           |  0.6254 ns | 0.0046 ns | 0.0043 ns |  0.6247 ns |
+| Simulate           |  0.6290 ns | 0.0088 ns | 0.0083 ns |  0.6225 ns |
 
-| SimulateAggressive |  0.6250 ns | 0.0042 ns | 0.0040 ns |  0.6241 ns |
+| SimulateAggressive |  0.6266 ns | 0.0060 ns | 0.0056 ns |  0.6236 ns |
 
-| SimulateStatic     |  0.3129 ns | 0.0034 ns | 0.0032 ns |  0.3120 ns |
+| SimulateStatic     |  0.3141 ns | 0.0055 ns | 0.0052 ns |  0.3112 ns |
 
-| SimulateNo         |  1.8663 ns | 0.0033 ns | 0.0031 ns |  1.8649 ns |
+| SimulateNo         |  1.8713 ns | 0.0065 ns | 0.0061 ns |  1.8711 ns |
 
 
 
@@ -281,7 +283,13 @@ AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
 
 ZeroMeasurement
 
+  TrustMiniJIT.Padding: Default  -> The method duration is indistinguishable from the empty method duration
+
   TrustMiniJIT.Padding2: Default -> The method duration is indistinguishable from the empty method duration
+
+MultimodalDistribution
+
+  TrustMiniJIT.Padding: Default -> It seems that the distribution is bimodal (mValue = 3.71)
 
 
 
@@ -289,13 +297,7 @@ ZeroMeasurement
 
 Outliers
 
-  TrustMiniJIT.Padding: Default    -> 1 outlier  was  removed (1.99 ns)
-
-  TrustMiniJIT.Padding2: Default   -> 1 outlier  was  removed (1.69 ns)
-
-  TrustMiniJIT.Instanced: Default  -> 1 outlier  was  removed (33.63 ns)
-
-  TrustMiniJIT.Aggressive: Default -> 3 outliers were removed (33.65 ns..34.09 ns)
+  TrustMiniJIT.Padding2: Default -> 3 outliers were removed (1.73 ns..1.88 ns)
 
 
 
