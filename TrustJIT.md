@@ -6,7 +6,7 @@
 
 sometimes the first benchmark may be faster or slower, i added two empty benchmark.
 
-All methods have 7 parameters and static.
+All methods have 7 parameters and is static.
  
 the methods without Simulate prefix is hooked. all the hooks do nothing.
 
