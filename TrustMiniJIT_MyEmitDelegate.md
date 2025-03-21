@@ -1,4 +1,4 @@
-a mini variant of [TrustJIT_MyEmitDelegate](https://github.com/wuke32767/Private-SomeRandomBenchmark/wiki/TrustJIT_MyEmitDelegate).
+a variant of [TrustJIT_MyEmitDelegate](https://github.com/wuke32767/Private-SomeRandomBenchmark/wiki/TrustJIT_MyEmitDelegate).
 all methods only have 1 parameter, but is still complicated.
  
 ```
