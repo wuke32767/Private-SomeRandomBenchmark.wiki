@@ -10,15 +10,15 @@ All methods have 7 parameters and is static.
  
 the methods without Simulate prefix is hooked. all the hooks do nothing.
 
-Simulate* is not hooked, but is indirectly called to simulate the hook.
+`Simulate*` is not hooked, but is indirectly called to simulate the hook.
 
-Instanced is hooked by instanced hook.
+`Instanced` is hooked by instanced hook.
 
-Static is hooked by static hook.
+`Static` is hooked by static hook.
 
-Aggressive is hooked by a instanced and AggressiveInlining hook.
+`Aggressive` is hooked by a instanced and AggressiveInlining hook.
 
-No is hooked by a instanced and NoInlining hook.
+`No` is hooked by a instanced and NoInlining hook.
 
 ```
 
