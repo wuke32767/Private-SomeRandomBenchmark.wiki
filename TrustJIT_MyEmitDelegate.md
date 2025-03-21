@@ -12,12 +12,12 @@ All methods is ILHooked.
 
 `Standard*` emit the delegate ahead-of-time.
 
-`Standard` will call the method delegate. ILHook loads an extra reference.
+`Standard` will invoke the method delegate. ILHook loads an extra reference.
+
+`Standard2` will call the method. ILHook loads an extra reference.
 
 `StandardStatic` will call the static version of the method. ILHook do nothing. 
 *this is (should be) [CelesteTAS EmitStaticDelegate](https://github.com/EverestAPI/CelesteTAS-EverestInterop/blob/7d19843a134f33e4eefa09b750ff2cc84add1b50/CelesteTAS-EverestInterop/Source/Utils/HookHelper.cs#L268-L352), or emit a static delegate.*
-
-`Standard2` will call the method. ILHook loads an extra reference.
 
 ```
 
