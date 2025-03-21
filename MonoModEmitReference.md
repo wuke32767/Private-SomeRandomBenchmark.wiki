@@ -1,10 +1,10 @@
 All methods are ilhooked.
 
-Standard and EmitIntReference returns int, StandardO and EmitObjReference returns int[].
+`Standard` and `EmitIntReference` returns int, `StandardO` and `EmitObjReference` returns int[].
 
-Standard*: ILHook do nothing.
+`Standard*`: ILHook do nothing.
 
-Emit*Reference: ILHook replace the return value with a EmitReference.
+`Emit*Reference`: ILHook replace the return value with a EmitReference.
 
 ```
 
