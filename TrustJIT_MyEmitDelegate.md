@@ -2,6 +2,8 @@
 >
 > What do you desire?
 
+[8669692e1fa6e58878a787696347b53cd09db9c4](https://github.com/wuke32767/Private-SomeRandomBenchmark/blob/8669692e1fa6e58878a787696347b53cd09db9c4/SomeRandomBenchmark/TrustJIT_MyEmitDelegate.cs#L14]
+
 All benchmarks is complicated.
 
 All methods is ILHooked. 
