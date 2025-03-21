@@ -4,6 +4,8 @@
 >
 > Why are you so nervous?
 
+[71ac725f001d581a5a045ab4a33e1e1eaf6f0c36](https://github.com/wuke32767/Private-SomeRandomBenchmark/blob/71ac725f001d581a5a045ab4a33e1e1eaf6f0c36/SomeRandomBenchmark/TrustJIT.cs#L12)
+
 sometimes the first benchmark is slower, so i added two empty benchmark.
 
 All methods have 7 parameters and is static.
