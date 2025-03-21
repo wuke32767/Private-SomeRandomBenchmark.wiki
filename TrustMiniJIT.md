@@ -1,3 +1,5 @@
+[71ac725f001d581a5a045ab4a33e1e1eaf6f0c36](https://github.com/wuke32767/Private-SomeRandomBenchmark/blob/71ac725f001d581a5a045ab4a33e1e1eaf6f0c36/SomeRandomBenchmark/TrustMiniJIT.cs#L12)
+
 a variant of [TrustJIT](https://github.com/wuke32767/Private-SomeRandomBenchmark/wiki/TrustJIT).
 
 every methods only have 1 parameter now.
