@@ -1,3 +1,5 @@
+[e38508134c38e0753491fc75fe6be022fcfb65e0](https://github.com/wuke32767/Private-SomeRandomBenchmark/blob/e38508134c38e0753491fc75fe6be022fcfb65e0/SomeRandomBenchmark/MonoModEmitReference.cs#L13)
+
 All methods are ilhooked.
 
 `Standard` and `EmitIntReference` returns int, `StandardO` and `EmitObjReference` returns int[].
