@@ -1,6 +1,6 @@
-GetType: call object.GetType on a object.
+`GetType`: call object.GetType on a object.
 
-GetTypeLiteral: return typeof().
+`GetTypeLiteral`: return typeof().
 
 ```
 
