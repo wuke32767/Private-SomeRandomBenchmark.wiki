@@ -1,3 +1,5 @@
+[ba6e98a31156c55a15e07b74fbced8d0b5ea0222](https://github.com/wuke32767/Private-SomeRandomBenchmark/blob/ba6e98a31156c55a15e07b74fbced8d0b5ea0222/SomeRandomBenchmark/MonoModBenchMark.cs#L12)
+
 All of these methods have 7 int parameters.
 
 `Inlining` is not marked as NoInlining,
