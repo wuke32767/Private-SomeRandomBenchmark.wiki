@@ -1,3 +1,5 @@
+[8669692e1fa6e58878a787696347b53cd09db9c4](https://github.com/wuke32767/Private-SomeRandomBenchmark/blob/8669692e1fa6e58878a787696347b53cd09db9c4/SomeRandomBenchmark/TrustMiniJIT_MyEmitDelegate.cs#L14)
+
 a variant of [TrustJIT_MyEmitDelegate](https://github.com/wuke32767/Private-SomeRandomBenchmark/wiki/TrustJIT_MyEmitDelegate).
 all methods only have 1 parameter, but is still complicated.
  
