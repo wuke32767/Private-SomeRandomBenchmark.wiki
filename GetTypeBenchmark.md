@@ -1,3 +1,5 @@
+[263eac729d2fe80bbaea2eb0a34e3c6a525135aa](https://github.com/wuke32767/Private-SomeRandomBenchmark/blob/263eac729d2fe80bbaea2eb0a34e3c6a525135aa/SomeRandomBenchmark/GetType.cs#L11)
+
 `GetType`: call object.GetType on a object.
 
 `GetTypeLiteral`: return typeof().
