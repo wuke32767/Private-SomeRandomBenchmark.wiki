@@ -1,4 +1,4 @@
-[8669692e1fa6e58878a787696347b53cd09db9c4](https://github.com/wuke32767/Private-SomeRandomBenchmark/blob/8669692e1fa6e58878a787696347b53cd09db9c4/SomeRandomBenchmark/TrustJIT_MyEmitDelegate.cs#L14)
+[8bc5644787af489fccd4603c7dc4f0e5cdf80daf](https://github.com/wuke32767/Private-SomeRandomBenchmark/blob/8bc5644787af489fccd4603c7dc4f0e5cdf80daf/SomeRandomBenchmark/TrustJIT_MyEmitDelegate.cs#L14)
 
 All benchmarks is complicated.
 
@@ -19,6 +19,8 @@ All methods is ILHooked.
 `StandardStatic` will call the static version of the method. ILHook do nothing. 
 *this is (should be) [CelesteTAS EmitStaticDelegate](https://github.com/EverestAPI/CelesteTAS-EverestInterop/blob/7d19843a134f33e4eefa09b750ff2cc84add1b50/CelesteTAS-EverestInterop/Source/Utils/HookHelper.cs#L268-L352), or emit a static delegate.*
 
+`StandardStaticAnd` will call the static version of the method. ILHook loads an extra reference. 
+
 ```
 
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.2 LTS (Noble Numbat)
@@ -29,15 +31,16 @@ AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
 
 
 ```
-| Method         | Mean       | Error     | StdDev    | Median     |
-|--------------- |-----------:|----------:|----------:|-----------:|
-| Padding        |  0.0003 ns | 0.0009 ns | 0.0008 ns |  0.0000 ns |
-| Standard       | 33.3474 ns | 0.0709 ns | 0.0664 ns | 33.3271 ns |
-| StandardStatic | 19.8706 ns | 0.0284 ns | 0.0237 ns | 19.8727 ns |
-| Standard2      | 31.0350 ns | 0.0512 ns | 0.0453 ns | 31.0368 ns |
-| Official       | 32.6913 ns | 0.0518 ns | 0.0485 ns | 32.6909 ns |
-| Mine           | 32.3723 ns | 0.0242 ns | 0.0214 ns | 32.3670 ns |
-| MineStatic     | 21.9291 ns | 0.0195 ns | 0.0173 ns | 21.9261 ns |
+| Method            | Mean       | Error     | StdDev    | Median     |
+|------------------ |-----------:|----------:|----------:|-----------:|
+| Padding           |  0.0003 ns | 0.0009 ns | 0.0007 ns |  0.0000 ns |
+| Standard          | 33.3453 ns | 0.0384 ns | 0.0320 ns | 33.3307 ns |
+| StandardStatic    | 20.1886 ns | 0.0181 ns | 0.0160 ns | 20.1868 ns |
+| StandardStaticAnd | 31.2268 ns | 0.0514 ns | 0.0481 ns | 31.2148 ns |
+| Standard2         | 31.4145 ns | 0.0436 ns | 0.0408 ns | 31.4025 ns |
+| Official          | 33.3748 ns | 0.0841 ns | 0.0745 ns | 33.3396 ns |
+| Mine              | 32.9361 ns | 0.0280 ns | 0.0249 ns | 32.9239 ns |
+| MineStatic        | 21.9616 ns | 0.0286 ns | 0.0253 ns | 21.9654 ns |
 
 
 // * Detailed results *
@@ -46,25 +49,23 @@ TrustJIT_MyEmitDelegate.Padding: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 0.000 ns, StdErr = 0.000 ns (75.36%), N = 13, StdDev = 0.001 ns
+Mean = 0.000 ns, StdErr = 0.000 ns (60.00%), N = 13, StdDev = 0.001 ns
 
-Min = 0.000 ns, Q1 = 0.000 ns, Median = 0.000 ns, Q3 = 0.000 ns, Max = 0.003 ns
+Min = 0.000 ns, Q1 = 0.000 ns, Median = 0.000 ns, Q3 = 0.000 ns, Max = 0.002 ns
 
-IQR = 0.000 ns, LowerFence = 0.000 ns, UpperFence = 0.000 ns
+IQR = 0.000 ns, LowerFence = -0.000 ns, UpperFence = 0.000 ns
 
-ConfidenceInterval = [-0.001 ns; 0.001 ns] (CI 99.9%), Margin = 0.001 ns (325.38% of Mean)
+ConfidenceInterval = [-0.001 ns; 0.001 ns] (CI 99.9%), Margin = 0.001 ns (259.07% of Mean)
 
-Skewness = 2.32, Kurtosis = 7.18, MValue = 2
+Skewness = 1.65, Kurtosis = 3.98, MValue = 2
 
 -------------------- Histogram --------------------
 
-[-0.001 ns ; 0.000 ns) | @@@@@@@@@@@
-
-[ 0.000 ns ; 0.001 ns) | @
+[-0.000 ns ; 0.001 ns) | @@@@@@@@@@@
 
 [ 0.001 ns ; 0.002 ns) | 
 
-[ 0.002 ns ; 0.003 ns) | @
+[ 0.002 ns ; 0.002 ns) | @@
 
 ---------------------------------------------------
 
@@ -74,19 +75,19 @@ TrustJIT_MyEmitDelegate.Standard: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 33.347 ns, StdErr = 0.017 ns (0.05%), N = 15, StdDev = 0.066 ns
+Mean = 33.345 ns, StdErr = 0.009 ns (0.03%), N = 13, StdDev = 0.032 ns
 
-Min = 33.269 ns, Q1 = 33.304 ns, Median = 33.327 ns, Q3 = 33.389 ns, Max = 33.466 ns
+Min = 33.316 ns, Q1 = 33.322 ns, Median = 33.331 ns, Q3 = 33.356 ns, Max = 33.430 ns
 
-IQR = 0.085 ns, LowerFence = 33.176 ns, UpperFence = 33.517 ns
+IQR = 0.034 ns, LowerFence = 33.271 ns, UpperFence = 33.407 ns
 
-ConfidenceInterval = [33.276 ns; 33.418 ns] (CI 99.9%), Margin = 0.071 ns (0.21% of Mean)
+ConfidenceInterval = [33.307 ns; 33.384 ns] (CI 99.9%), Margin = 0.038 ns (0.12% of Mean)
 
-Skewness = 0.68, Kurtosis = 1.82, MValue = 2
+Skewness = 1.29, Kurtosis = 4, MValue = 2
 
 -------------------- Histogram --------------------
 
-[33.233 ns ; 33.502 ns) | @@@@@@@@@@@@@@@
+[33.298 ns ; 33.448 ns) | @@@@@@@@@@@@@
 
 ---------------------------------------------------
 
@@ -96,19 +97,41 @@ TrustJIT_MyEmitDelegate.StandardStatic: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 19.871 ns, StdErr = 0.007 ns (0.03%), N = 13, StdDev = 0.024 ns
+Mean = 20.189 ns, StdErr = 0.004 ns (0.02%), N = 14, StdDev = 0.016 ns
 
-Min = 19.818 ns, Q1 = 19.855 ns, Median = 19.873 ns, Q3 = 19.893 ns, Max = 19.902 ns
+Min = 20.160 ns, Q1 = 20.183 ns, Median = 20.187 ns, Q3 = 20.197 ns, Max = 20.216 ns
 
-IQR = 0.039 ns, LowerFence = 19.797 ns, UpperFence = 19.951 ns
+IQR = 0.014 ns, LowerFence = 20.161 ns, UpperFence = 20.219 ns
 
-ConfidenceInterval = [19.842 ns; 19.899 ns] (CI 99.9%), Margin = 0.028 ns (0.14% of Mean)
+ConfidenceInterval = [20.171 ns; 20.207 ns] (CI 99.9%), Margin = 0.018 ns (0.09% of Mean)
 
-Skewness = -0.5, Kurtosis = 2.5, MValue = 2
+Skewness = -0.01, Kurtosis = 2.05, MValue = 2
 
 -------------------- Histogram --------------------
 
-[19.804 ns ; 19.915 ns) | @@@@@@@@@@@@@
+[20.151 ns ; 20.225 ns) | @@@@@@@@@@@@@@
+
+---------------------------------------------------
+
+
+
+TrustJIT_MyEmitDelegate.StandardStaticAnd: DefaultJob
+
+Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
+
+Mean = 31.227 ns, StdErr = 0.012 ns (0.04%), N = 15, StdDev = 0.048 ns
+
+Min = 31.160 ns, Q1 = 31.196 ns, Median = 31.215 ns, Q3 = 31.253 ns, Max = 31.331 ns
+
+IQR = 0.057 ns, LowerFence = 31.110 ns, UpperFence = 31.339 ns
+
+ConfidenceInterval = [31.175 ns; 31.278 ns] (CI 99.9%), Margin = 0.051 ns (0.16% of Mean)
+
+Skewness = 0.5, Kurtosis = 2.25, MValue = 2
+
+-------------------- Histogram --------------------
+
+[31.134 ns ; 31.357 ns) | @@@@@@@@@@@@@@@
 
 ---------------------------------------------------
 
@@ -118,19 +141,19 @@ TrustJIT_MyEmitDelegate.Standard2: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 31.035 ns, StdErr = 0.012 ns (0.04%), N = 14, StdDev = 0.045 ns
+Mean = 31.415 ns, StdErr = 0.011 ns (0.03%), N = 15, StdDev = 0.041 ns
 
-Min = 30.951 ns, Q1 = 31.005 ns, Median = 31.037 ns, Q3 = 31.074 ns, Max = 31.106 ns
+Min = 31.365 ns, Q1 = 31.384 ns, Median = 31.402 ns, Q3 = 31.437 ns, Max = 31.495 ns
 
-IQR = 0.069 ns, LowerFence = 30.902 ns, UpperFence = 31.177 ns
+IQR = 0.053 ns, LowerFence = 31.305 ns, UpperFence = 31.517 ns
 
-ConfidenceInterval = [30.984 ns; 31.086 ns] (CI 99.9%), Margin = 0.051 ns (0.16% of Mean)
+ConfidenceInterval = [31.371 ns; 31.458 ns] (CI 99.9%), Margin = 0.044 ns (0.14% of Mean)
 
-Skewness = -0.07, Kurtosis = 1.81, MValue = 2
+Skewness = 0.61, Kurtosis = 2.01, MValue = 2
 
 -------------------- Histogram --------------------
 
-[30.926 ns ; 31.131 ns) | @@@@@@@@@@@@@@
+[31.343 ns ; 31.517 ns) | @@@@@@@@@@@@@@@
 
 ---------------------------------------------------
 
@@ -140,19 +163,19 @@ TrustJIT_MyEmitDelegate.Official: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 32.691 ns, StdErr = 0.013 ns (0.04%), N = 15, StdDev = 0.048 ns
+Mean = 33.375 ns, StdErr = 0.020 ns (0.06%), N = 14, StdDev = 0.075 ns
 
-Min = 32.615 ns, Q1 = 32.656 ns, Median = 32.691 ns, Q3 = 32.730 ns, Max = 32.769 ns
+Min = 33.296 ns, Q1 = 33.324 ns, Median = 33.340 ns, Q3 = 33.403 ns, Max = 33.556 ns
 
-IQR = 0.074 ns, LowerFence = 32.545 ns, UpperFence = 32.841 ns
+IQR = 0.079 ns, LowerFence = 33.206 ns, UpperFence = 33.521 ns
 
-ConfidenceInterval = [32.639 ns; 32.743 ns] (CI 99.9%), Margin = 0.052 ns (0.16% of Mean)
+ConfidenceInterval = [33.291 ns; 33.459 ns] (CI 99.9%), Margin = 0.084 ns (0.25% of Mean)
 
-Skewness = 0.05, Kurtosis = 1.54, MValue = 2
+Skewness = 1.13, Kurtosis = 3.11, MValue = 2
 
 -------------------- Histogram --------------------
 
-[32.589 ns ; 32.795 ns) | @@@@@@@@@@@@@@@
+[33.255 ns ; 33.597 ns) | @@@@@@@@@@@@@@
 
 ---------------------------------------------------
 
@@ -162,19 +185,19 @@ TrustJIT_MyEmitDelegate.Mine: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 32.372 ns, StdErr = 0.006 ns (0.02%), N = 14, StdDev = 0.021 ns
+Mean = 32.936 ns, StdErr = 0.007 ns (0.02%), N = 14, StdDev = 0.025 ns
 
-Min = 32.343 ns, Q1 = 32.357 ns, Median = 32.367 ns, Q3 = 32.387 ns, Max = 32.415 ns
+Min = 32.911 ns, Q1 = 32.919 ns, Median = 32.924 ns, Q3 = 32.946 ns, Max = 32.989 ns
 
-IQR = 0.030 ns, LowerFence = 32.312 ns, UpperFence = 32.433 ns
+IQR = 0.027 ns, LowerFence = 32.878 ns, UpperFence = 32.986 ns
 
-ConfidenceInterval = [32.348 ns; 32.396 ns] (CI 99.9%), Margin = 0.024 ns (0.07% of Mean)
+ConfidenceInterval = [32.908 ns; 32.964 ns] (CI 99.9%), Margin = 0.028 ns (0.09% of Mean)
 
-Skewness = 0.35, Kurtosis = 1.83, MValue = 2
+Skewness = 0.86, Kurtosis = 2.34, MValue = 2
 
 -------------------- Histogram --------------------
 
-[32.331 ns ; 32.426 ns) | @@@@@@@@@@@@@@
+[32.897 ns ; 33.003 ns) | @@@@@@@@@@@@@@
 
 ---------------------------------------------------
 
@@ -184,19 +207,19 @@ TrustJIT_MyEmitDelegate.MineStatic: DefaultJob
 
 Runtime = .NET 9.0.3 (9.0.325.11113), X64 RyuJIT AVX2; GC = Concurrent Workstation
 
-Mean = 21.929 ns, StdErr = 0.005 ns (0.02%), N = 14, StdDev = 0.017 ns
+Mean = 21.962 ns, StdErr = 0.007 ns (0.03%), N = 14, StdDev = 0.025 ns
 
-Min = 21.910 ns, Q1 = 21.915 ns, Median = 21.926 ns, Q3 = 21.940 ns, Max = 21.966 ns
+Min = 21.900 ns, Q1 = 21.948 ns, Median = 21.965 ns, Q3 = 21.975 ns, Max = 22.002 ns
 
-IQR = 0.025 ns, LowerFence = 21.877 ns, UpperFence = 21.978 ns
+IQR = 0.026 ns, LowerFence = 21.909 ns, UpperFence = 22.014 ns
 
-ConfidenceInterval = [21.910 ns; 21.949 ns] (CI 99.9%), Margin = 0.020 ns (0.09% of Mean)
+ConfidenceInterval = [21.933 ns; 21.990 ns] (CI 99.9%), Margin = 0.029 ns (0.13% of Mean)
 
-Skewness = 0.65, Kurtosis = 2.15, MValue = 2
+Skewness = -0.7, Kurtosis = 3.33, MValue = 2
 
 -------------------- Histogram --------------------
 
-[21.900 ns ; 21.976 ns) | @@@@@@@@@@@@@@
+[21.886 ns ; 22.016 ns) | @@@@@@@@@@@@@@
 
 ---------------------------------------------------
 
@@ -220,23 +243,25 @@ AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
 
 
 
-| Method         | Mean       | Error     | StdDev    | Median     |
+| Method            | Mean       | Error     | StdDev    | Median     |
 
-|--------------- |-----------:|----------:|----------:|-----------:|
+|------------------ |-----------:|----------:|----------:|-----------:|
 
-| Padding        |  0.0003 ns | 0.0009 ns | 0.0008 ns |  0.0000 ns |
+| Padding           |  0.0003 ns | 0.0009 ns | 0.0007 ns |  0.0000 ns |
 
-| Standard       | 33.3474 ns | 0.0709 ns | 0.0664 ns | 33.3271 ns |
+| Standard          | 33.3453 ns | 0.0384 ns | 0.0320 ns | 33.3307 ns |
 
-| StandardStatic | 19.8706 ns | 0.0284 ns | 0.0237 ns | 19.8727 ns |
+| StandardStatic    | 20.1886 ns | 0.0181 ns | 0.0160 ns | 20.1868 ns |
 
-| Standard2      | 31.0350 ns | 0.0512 ns | 0.0453 ns | 31.0368 ns |
+| StandardStaticAnd | 31.2268 ns | 0.0514 ns | 0.0481 ns | 31.2148 ns |
 
-| Official       | 32.6913 ns | 0.0518 ns | 0.0485 ns | 32.6909 ns |
+| Standard2         | 31.4145 ns | 0.0436 ns | 0.0408 ns | 31.4025 ns |
 
-| Mine           | 32.3723 ns | 0.0242 ns | 0.0214 ns | 32.3670 ns |
+| Official          | 33.3748 ns | 0.0841 ns | 0.0745 ns | 33.3396 ns |
 
-| MineStatic     | 21.9291 ns | 0.0195 ns | 0.0173 ns | 21.9261 ns |
+| Mine              | 32.9361 ns | 0.0280 ns | 0.0249 ns | 32.9239 ns |
+
+| MineStatic        | 21.9616 ns | 0.0286 ns | 0.0253 ns | 21.9654 ns |
 
 
 
@@ -252,15 +277,17 @@ ZeroMeasurement
 
 Outliers
 
-  TrustJIT_MyEmitDelegate.Padding: Default        -> 2 outliers were removed (1.68 ns, 1.68 ns)
+  TrustJIT_MyEmitDelegate.Padding: Default        -> 2 outliers were removed (1.68 ns, 1.69 ns)
 
-  TrustJIT_MyEmitDelegate.StandardStatic: Default -> 2 outliers were removed (21.69 ns, 21.71 ns)
+  TrustJIT_MyEmitDelegate.Standard: Default       -> 2 outliers were removed (35.18 ns, 35.22 ns)
 
-  TrustJIT_MyEmitDelegate.Standard2: Default      -> 1 outlier  was  removed (33.26 ns)
+  TrustJIT_MyEmitDelegate.StandardStatic: Default -> 1 outlier  was  removed (21.97 ns)
 
-  TrustJIT_MyEmitDelegate.Mine: Default           -> 1 outlier  was  removed (34.13 ns)
+  TrustJIT_MyEmitDelegate.Official: Default       -> 1 outlier  was  removed (35.31 ns)
 
-  TrustJIT_MyEmitDelegate.MineStatic: Default     -> 1 outlier  was  removed (23.83 ns)
+  TrustJIT_MyEmitDelegate.Mine: Default           -> 1 outlier  was  removed (35.35 ns)
+
+  TrustJIT_MyEmitDelegate.MineStatic: Default     -> 1 outlier  was  removed, 2 outliers were detected (23.57 ns, 23.74 ns)
 
 
 
