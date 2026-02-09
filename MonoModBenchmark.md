@@ -9,7 +9,7 @@ the rests are marked as NoInlining.
 
 *CORRECTION: it doesn't even accept orig. ~~MonoMod has optimization for this case.~~*
 
-*CORRECTION: the said optimization does not exist. and, even if it exists, as the hook method is not static, it would failed.*
+*CORRECTION: the said optimization is failed.*
 
 `ILHook` is ilhooked.
 
