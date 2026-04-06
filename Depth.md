@@ -1,4 +1,4 @@
-[21dc30ac18e775b017db3b96f924db07b8401dc2](https://github.com/wuke32767/Private-SomeRandomBenchmark/blob/21dc30ac18e775b017db3b96f924db07b8401dc2/SomeRandomBenchmark/Depth.cs#L13)
+[a90fb5508325fd3f00d16173606a3fde57393cf4](https://github.com/wuke32767/Private-SomeRandomBenchmark/blob/a90fb5508325fd3f00d16173606a3fde57393cf4/SomeRandomBenchmark/Depth.cs#L13)
 
 Tests the cost of getHierarchyDepth.
 
