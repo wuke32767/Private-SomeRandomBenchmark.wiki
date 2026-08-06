@@ -2,6 +2,26 @@
 
 Test the performance of ComponentList.
 
+CWT postfix means it's implemented with conditional weak table.
+
+List postfix means it's implemented with entity list.
+
+Hell postfix means there's many data.
+
+NeverHashed means the key is not in cwt and not assigned a hash.
+
+Prefix means it checks which type.
+
+A is root type.
+
+type B and C is in collection, and directly inherit A.
+
+type D is in collection, and inherits _D which inherits A.
+
+type E and F ins not in collection.
+
+E is assigned a hash.
+
 ```
 
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
