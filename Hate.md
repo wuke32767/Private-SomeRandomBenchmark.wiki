@@ -18,7 +18,7 @@ type B and C is in collection, and directly inherit A.
 
 type D is in collection, and inherits _D which inherits A.
 
-type E and F ins not in collection.
+type E and F is not in collection.
 
 E is assigned a hash.
 
@@ -48,7 +48,7 @@ Intel Xeon Platinum 8370C CPU 2.80GHz, 1 CPU, 4 logical and 2 physical cores
 | D_List                |  11.0186 ns | 0.0397 ns | 0.0371 ns |
 | E_List                |  10.7810 ns | 0.0537 ns | 0.0502 ns |
 | C_ListHell            |   5.7986 ns | 0.0091 ns | 0.0085 ns |
-| E_ListHell            |  64.6326 ns | 0.0228 ns | 0.0202 ns |
+| E_ListHell (in the middle of the collection)       |  64.6326 ns | 0.0228 ns | 0.0202 ns |
 | F_ListHell            | 106.4285 ns | 0.1768 ns | 0.1654 ns |
 | Obviously             |   1.0035 ns | 0.0132 ns | 0.0124 ns |
 
