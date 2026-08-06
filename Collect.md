@@ -1,3 +1,5 @@
+[d59498a4a95625ccf8033f69a0514e3dfac8dfe5](https://github.com/wuke32767/Private-SomeRandomBenchmark/blob/d59498a4a95625ccf8033f69a0514e3dfac8dfe5/SomeRandomBenchmark/Collect.cs)
+
 ```
 
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
