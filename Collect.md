@@ -12,7 +12,7 @@ AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
 ```
 CollectCWTEmpty
 
-create a cwt that has 10000 dead keys.
+create a cwt that has 10000 dead keys. (create an array that holds 10000 objects to keep the same as below test.)
 
 | Method | Mean      | Error    | StdDev   |
 |------- |----------:|---------:|---------:|
@@ -22,7 +22,7 @@ create a cwt that has 10000 dead keys.
 
 CollectCWT
 
-create a cwt that has 10000 keys.
+create a cwt that has 10000 keys. (create an array that holds 10000 objects to keep keys alive.)
 
 | Method | Mean     | Error   | StdDev  |
 |------- |---------:|--------:|--------:|
@@ -32,7 +32,7 @@ create a cwt that has 10000 keys.
 
 CollectArray
 
-create arrays that total length is 100_000 and have 10000 objects.
+create arrays that total length is 100_000 and have 10000 objects. (create an array that holds 10000 objects to keep the same as above test.)
 
 | Method | Mean      | Error    | StdDev   | Median    |
 |------- |----------:|---------:|---------:|----------:|
@@ -42,7 +42,7 @@ create arrays that total length is 100_000 and have 10000 objects.
 
 CollectArrayLOH
 
-create an array that length is 100_000 and has 10000 objects.
+create an array that length is 100_000 and has 10000 objects. (create an array that holds 10000 objects to keep the same as above test.)
 
 | Method | Mean      | Error    | StdDev   | Median    |
 |------- |----------:|---------:|---------:|----------:|
