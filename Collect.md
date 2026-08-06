@@ -14,6 +14,8 @@ CollectCWTEmpty
 
 create a cwt that has 10000 dead keys. (create an array that holds 10000 objects to keep the same as below test.)
 
+(still not the same as below test.)
+
 | Method | Mean      | Error    | StdDev   |
 |------- |----------:|---------:|---------:|
 | GC0    |  58.31 μs | 2.631 μs | 7.757 μs |
