@@ -22,6 +22,8 @@ type E and F is not in collection.
 
 E is assigned a hash.
 
+Obviously is index into array directly.
+
 ```
 
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
